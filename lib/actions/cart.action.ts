@@ -11,7 +11,7 @@ import { Prisma } from '@prisma/client';
 // Calculate cart prices
 const calcPrice = (items: CartItem[]) => {
   const itemsPrice = round2(
-      items.reduce((acc, item) => acc + Number(item.price) * item.qty, 0)
+      items.reduce((acc, item) => acc + Number(item.price) * item.qty, 0),
     ),
     shippingPrice = round2(itemsPrice > 100 ? 0 : 10),
     taxPrice = round2(0.15 * itemsPrice),
@@ -66,7 +66,7 @@ export async function addItemToCart(data: CartItem) {
     } else {
       // check if item already exist in cart
       const existItems = (cart.items as CartItem[]).find(
-        x => x.productId === item.productId
+        x => x.productId === item.productId,
       );
 
       if (existItems) {
@@ -77,7 +77,7 @@ export async function addItemToCart(data: CartItem) {
 
         // Increase the quantity
         (cart.items as CartItem[]).find(
-          x => x.productId === item.productId
+          x => x.productId === item.productId,
         )!.qty = existItems.qty + 1;
       } else {
         // if item does not exist in cart
@@ -141,7 +141,7 @@ export async function removeItemFromCart(productId: string) {
   try {
     const sessionCartId = (await cookies()).get('sessionCartId')?.value;
     if (!sessionCartId) throw new Error('Cart session not found');
-    // Get Product
+
     const product = await prisma.product.findFirst({
       where: { id: productId },
     });
@@ -152,7 +152,7 @@ export async function removeItemFromCart(productId: string) {
     if (!cart) throw new Error('Cart not found');
     // Check for item
     const exist = (cart.items as CartItem[]).find(
-      x => x.productId === productId
+      x => x.productId === productId,
     );
     if (!exist) throw new Error('Item not found');
 
@@ -161,7 +161,7 @@ export async function removeItemFromCart(productId: string) {
     if (exist.qty === 1) {
       // Remove from cart
       cart.items = (cart.items as CartItem[]).filter(
-        x => x.productId !== exist.productId
+        x => x.productId !== exist.productId,
       );
     } else {
       // Decrease the quantity

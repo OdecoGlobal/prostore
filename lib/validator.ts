@@ -6,7 +6,7 @@ const currency = z
   .string()
   .refine(
     value => /^\d+(\.\d{2})?$/.test(formatNumberWithDecimal(Number(value))),
-    'price must have exactly two decimal places'
+    'price must have exactly two decimal places',
   );
 // Schema for inserting products
 export const insertProductSchema = z.object({
@@ -32,6 +32,7 @@ export const signInFormSchema = z.object({
   email: z.string().email('invalid email address'),
   password: z.string().min(6, 'Password must be at least 6 characters'),
 });
+
 export const signUpFormSchema = z
   .object({
     name: z.string().min(3, 'Name must be at least 3 characters'),

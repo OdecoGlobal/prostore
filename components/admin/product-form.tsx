@@ -43,7 +43,7 @@ const ProductForm = ({
 
   const form = useForm<FormValues>({
     resolver: zodResolver(
-      type === 'Update' ? updateProductSchema : insertProductSchema
+      type === 'Update' ? updateProductSchema : insertProductSchema,
     ),
     defaultValues:
       product && type === 'Update' ? product : productDefaultValues,
@@ -129,7 +129,7 @@ const ProductForm = ({
                       onClick={() => {
                         form.setValue(
                           'slug',
-                          slugify(form.getValues('name'), { lower: true })
+                          slugify(form.getValues('name'), { lower: true }),
                         );
                       }}
                     >
@@ -230,7 +230,7 @@ const ProductForm = ({
                           onClientUploadComplete={(
                             res: {
                               url: string;
-                            }[]
+                            }[],
                           ) => {
                             form.setValue('images', [...images, res[0].url]);
                           }}
@@ -285,7 +285,7 @@ const ProductForm = ({
                   onClientUploadComplete={(
                     res: {
                       url: string;
-                    }[]
+                    }[],
                   ) => {
                     form.setValue('banner', res[0].url);
                   }}

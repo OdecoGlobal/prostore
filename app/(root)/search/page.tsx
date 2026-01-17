@@ -64,9 +64,6 @@ export async function generateMetadata({
       title: 'Search Products',
     };
   }
-  return {
-    title: 'Search',
-  };
 }
 
 const SearchPage = async ({
